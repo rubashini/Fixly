@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Fixly{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <span class="tag">ADMIN PANEL</span>
+        <h1>Ticket Management</h1>
+        <p>View and manage all submitted IT support requests.</p>
+    </div>
+</section>
+
+<section class="dashboard-content">
+    <div class="section-heading">
+        <h2>All Support Tickets</h2>
+        <p>Update ticket status as issues progress.</p>
+    </div>
+
+    {% if tickets %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Issue</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <td>#{{ ticket.id }}</td>
+                    <td>{{ ticket.user_name }}</td>
+                    <td>{{ ticket.email }}</td>
+                    <td>{{ ticket.title }}</td>
+                    <td>{{ ticket.category }}</td>
+                    <td>{{ ticket.priority }}</td>
+                    <td>{{ ticket.status }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('update_ticket', ticket_id=ticket.id) }}"
+                              class="status-form">
+
+                            <select name="status">
+                                <option value="Open"
+                                    {% if ticket.status == 'Open' %}selected{% endif %}>
+                                    Open
+                                </option>
+
+                                <option value="In Progress"
+                                    {% if ticket.status == 'In Progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Resolved"
+                                    {% if ticket.status == 'Resolved' %}selected{% endif %}>
+                                    Resolved
+                                </option>
+                            </select>
+
+                            <button type="submit" class="btn primary small">
+                                Update
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <h3>No support tickets yet</h3>
+        <p>Submitted tickets will appear here.</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Fixly{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <span class="tag">USER DASHBOARD</span>
+        <h1>Hello, {{ session.get('name') }}!</h1>
+        <p>Manage and track your IT support requests.</p>
+    </div>
+
+    <a href="{{ url_for('create_ticket') }}" class="btn primary">
+        + Create New Ticket
+    </a>
+</section>
+
+<section class="dashboard-content">
+    <div class="section-heading">
+        <h2>My Support Tickets</h2>
+        <p>View the status of your submitted requests.</p>
+    </div>
+
+    {% if tickets %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ticket ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <td>#{{ ticket.id }}</td>
+                    <td>{{ ticket.title }}</td>
+                    <td>{{ ticket.category }}</td>
+                    <td>{{ ticket.priority }}</td>
+                    <td>
+                        <span class="ticket-status {{ ticket.status|lower|replace(' ', '-') }}">
+                            {{ ticket.status }}
+                        </span>
+                    </td>
+                    <td>{{ ticket.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">IT</div>
+        <h3>No tickets yet</h3>
+        <p>You haven't submitted any support requests.</p>
+        <a href="{{ url_for('create_ticket') }}" class="btn primary">
+            Create Your First Ticket
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

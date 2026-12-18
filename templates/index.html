@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Fixly | IT Support Ticketing System{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">SMART IT SUPPORT PLATFORM</span>
+
+        <h1>IT Support Made <span>Simple.</span></h1>
+
+        <p>
+            Report technical issues, track your support requests,
+            and get the help you need — all in one place.
+        </p>
+
+        <div class="hero-buttons">
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}" class="btn primary">
+                    Go to Dashboard
+                </a>
+                <a href="{{ url_for('create_ticket') }}" class="btn secondary">
+                    Create Ticket
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn primary">
+                    Get Started
+                </a>
+                <a href="{{ url_for('login') }}" class="btn secondary">
+                    Login
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div class="card-icon">IT</div>
+        <h3>Support Dashboard</h3>
+        <p>Manage your technical requests with ease.</p>
+
+        <div class="mini-status">
+            <span class="status-dot"></span>
+            Simple. Organized. Efficient.
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="section-heading">
+        <span class="tag">OUR FEATURES</span>
+        <h2>Everything you need for IT support</h2>
+        <p>A simple platform to manage everyday technical issues.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Create Tickets</h3>
+            <p>Report hardware, software, and network problems.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Track Progress</h3>
+            <p>Check the status of your support requests anytime.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Admin Management</h3>
+            <p>Manage tickets and update their resolution status.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Ticket | Fixly{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card ticket-form-card">
+        <span class="tag">IT SUPPORT REQUEST</span>
+        <h1>Create a Ticket</h1>
+        <p class="auth-subtitle">Tell us about the technical issue you're facing.</p>
+
+        <form method="POST" action="{{ url_for('create_ticket') }}">
+
+            <label for="title">Issue Title</label>
+            <input type="text" id="title" name="title"
+                   placeholder="Example: Laptop not connecting to Wi-Fi"
+                   maxlength="150" required>
+
+            <label for="description">Issue Description</label>
+            <textarea id="description" name="description"
+                      rows="5" placeholder="Describe your technical issue..."
+                      required></textarea>
+
+            <label for="category">Issue Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Hardware">Hardware</option>
+                <option value="Software">Software</option>
+                <option value="Network">Network</option>
+            </select>
+
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <button type="submit" class="btn primary full-width">
+                Submit Support Ticket
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}
